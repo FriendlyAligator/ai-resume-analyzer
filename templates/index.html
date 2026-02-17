@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<div class="container">
+
+<div class="theme-toggle-wrapper">
+    <button id="themeToggle" class="theme-toggle">🌙</button>
+</div>
+
+
+    <h1>🚀 AI Resume Analyzer</h1>
+
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Upload Resume (PDF)</label>
+            <div class="upload-wrapper">
+                <label for="resume" class="upload-btn">
+                    📄 Upload
+                </label>
+            <span id="fileName">No file selected</span>
+            <input type="file" id="resume" name="resume" hidden>
+            </div>
+
+            <label>Paste Job Description</label>
+            <textarea name="job_description" rows="8"
+                placeholder="Paste job description here..." required></textarea>
+
+            <button type="submit">Analyze Resume</button>
+
+        </form>
+    </div>
+
+    {% if score %}
+
+    <div class="download-center fade-in delay-1">
+    <a href="/download-report">
+        <button class="download-btn">Download PDF Report</button>
+    </a>
+</div>
+
+
+    <div class="result-card fade-in">
+
+        <div class="score-header">
+        <h2>Match Score</h2>
+        </div>
+     <div class="progress-wrapper">
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ score }}%;"></div>
+    </div>
+    <div class="progress-percentage">{{ score }}%</div>
+</div>
+
+
+<div class="breakdown">
+    <p><strong>Skill Match:</strong> {{ skill_score }}%</p>
+    <p><strong>Text Similarity:</strong> {{ cosine_score }}%</p>
+    <p><strong>Final Score:</strong> {{ score }}%</p>
+
+    <p>
+        <strong>{{ matched|length }}</strong> out of
+        <strong>{{ total_skills }}</strong>
+        required skills matched.
+    </p>
+</div>
+
+
+        <div class="skills-section">
+
+            <div>
+                <h3>✅ Matched Skills</h3>
+                {% for skill in matched %}
+                    <span class="badge green">{{ skill }}</span>
+                {% endfor %}
+            </div>
+
+            <div>
+                <h3>❌ Missing Skills</h3>
+                {% if missing %}
+                    {% for skill in missing %}
+                        <span class="badge red">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p>No missing skills 🎉</p>
+                {% endif %}
+
+            </div>
+
+        </div>
+       
+
+        <div class="suggestions fade-in delay-2">
+            <h3>💡 Suggested Improvements</h3>
+                {% for tip in suggestions %}
+                    <p>• {{ tip }}</p>
+                {% endfor %}
+        </div>
+
+        <div class="ai-summary fade-in delay-3">
+            <h3>🧠 AI Profile Summary</h3>
+            <p>{{ ai_summary }}</p>
+            {% if score >= 75 %}
+            <p style="color:#28a745;"><strong>Recommended for Interview ✅</strong></p>
+            {% elif score >= 50 %}
+            <p style="color:#ffc107;"><strong>Potential Candidate ⚡</strong></p>
+            {% else %}
+            <p style="color:#dc3545;"><strong>Needs Improvement ❗</strong></p>
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const progress = document.querySelector(".progress");
+    if (progress) {
+        const targetWidth = progress.getAttribute("data-score");
+        setTimeout(() => {
+            progress.style.width = targetWidth + "%";
+        }, 300);
+    }
+});
+</script>
+
+<script>
+const toggleBtn = document.getElementById("themeToggle");
+
+toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+        toggleBtn.innerHTML = "☀️";
+    } else {
+        toggleBtn.innerHTML = "🌙";
+    }
+});
+</script>
+
+
+<script>
+const reveals = document.querySelectorAll(".fade-in");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => {
+    observer.observe(el);
+});
+</script>
+
+<script>
+window.addEventListener("load", function () {
+    document.getElementById("loader").style.display = "none";
+});
+</script>
+
+<script>
+const fileInput = document.getElementById("resume");
+const fileName = document.getElementById("fileName");
+
+fileInput.addEventListener("change", function () {
+    if (this.files.length > 0) {
+        fileName.textContent = this.files[0].name;
+    } else {
+        fileName.textContent = "No file selected";
+    }
+});
+</script>
+
+
+</body>
+</html>

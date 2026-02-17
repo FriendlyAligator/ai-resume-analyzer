@@ -1,0 +1,456 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.container {
+    width: 60%;
+    margin: 40px auto;
+}
+
+.theme-toggle-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;  /* sticks left */
+    margin-bottom: 15px;
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    line-height: 1;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    color: white;
+
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.6);
+}
+
+
+body.light-mode {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    color: #222;
+}
+
+body.light-mode .card,
+body.light-mode .result-card {
+    background: rgba(255,255,255,0.7);
+    color: #222;
+}
+
+body.light-mode .theme-toggle {
+    background: rgba(0,0,0,0.1);
+    color: #222;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card, .result-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px auto;
+    width: 80%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.result-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.result-card p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 20px;
+    border-radius: 5px;
+    border: none;
+}
+
+textarea {
+    width: 100%;
+    height: 140px;      /* fixed height */
+    resize: none;       /* disables expansion */
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+}
+
+
+button {
+    width: 100%;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.7);
+}
+
+/* ===== CLEAN PROGRESS BAR ===== */
+
+.progress-bar {
+    width: 100%;
+    height: 24px; /* slightly taller */
+    background: rgba(255,255,255,0.12);
+    border-radius: 40px;
+    overflow: hidden;
+    margin: 15px 0 20px 0;
+}
+
+.progress-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;   /* darker but softer */
+    letter-spacing: 0.5px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 1s ease-in-out;
+    position: relative;
+}
+
+
+.progress-fill span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+}
+
+.progress-wrapper {
+    position: relative;
+    margin: 20px 0;
+}
+
+.progress-percentage {
+    position: absolute;
+    top: -22px;
+    right: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.score-value {
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.skills-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 5px 5px 5px 0;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.green {
+    background-color: #28a745;
+}
+
+.red {
+    background-color: #dc3545;
+}
+
+.suggestions {
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid #00c6ff;
+    border-radius: 8px;
+}
+
+.download-center {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background-color: #17a2b8;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.6);
+}
+
+.download-btn:hover {
+    background-color: #138496;
+}
+
+.ai-summary {
+    margin-top: 20px;
+    padding: 15px;
+    background: #1f2d3d;
+    border-left: 4px solid #00c6ff;
+    border-radius: 8px;
+}
+
+.suggestions,
+.summary-box {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    border-left: 4px solid #00d4ff;
+}
+
+.card:hover,
+.result-card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s ease-in-out;
+}
+
+@media (max-width: 768px) {
+    .card,
+    .result-card {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .card, .result-card {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* =========================
+   Smooth Fade In Animation
+========================= */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    -webkit-transform: translateY(20px);
+
+    animation: fadeInUp 0.8s ease forwards;
+    -webkit-animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@-webkit-keyframes fadeInUp {
+    to {
+        opacity: 1;
+        -webkit-transform: translateY(0);
+    }
+}
+
+/* Stagger delay options */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+/* Glow Buttons */
+button,
+.download-btn {
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.download-btn:hover {
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.6),
+                0 0 30px rgba(0, 200, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Glow Cards */
+.card:hover,
+.result-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 200, 255, 0.2);
+    transform: translateY(-4px);
+}
+
+body.light-mode {
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    color: #222;
+}
+
+body.light-mode .card,
+body.light-mode .result-card {
+    background: rgba(255, 255, 255, 0.7);
+    color: #111;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border-radius: 50%;
+    padding: 10px 14px;
+}
+
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #0f2027;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255,255,255,0.2);
+    border-top: 5px solid #00c6ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* FILE UPLOAD STYLING */
+.file-upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 500;
+
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    border-radius: 20px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 4px 12px rgba(0, 114, 255, 0.3);
+}
+
+.file-upload-label:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 114, 255, 0.5);
+}
+
+#file-name {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.upload-btn {
+    padding: 6px 14px;          /* smaller padding */
+    border-radius: 18px;        /* slightly tighter round */
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    font-weight: 500;
+    font-size: 13px;            /* smaller text */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.upload-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 150, 255, 0.4);
+}
+
+
+#fileName {
+    font-size: 14px;
+    opacity: 0.8;
+}
